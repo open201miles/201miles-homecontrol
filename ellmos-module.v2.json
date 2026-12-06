@@ -5,7 +5,7 @@
   "version": "0.1.0",
   "category": "smarthome-iot",
   "description": "SmartHome, household appliance, and vendor-neutral router control hub (FritzBox TR-064, Huawei HiLink, Home Assistant, Matter, MQTT/Shelly).",
-  "repository": "https://github.com/ellmos-ai/ellmos-homecontrol",
+  "repository": "https://github.com/open201miles/201miles-homecontrol",
   "entrypoints": {
     "python": "ellmos_homecontrol.hub",
     "cli": "ellmos_homecontrol.cli:main"
