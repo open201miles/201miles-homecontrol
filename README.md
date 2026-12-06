@@ -65,7 +65,7 @@ Tests live in `tests/test_homecontrol.py` and `tests/test_router_adapter.py` (ru
 
 ## Relation to ellmos and Open Ocean
 
-`ellmos-homecontrol` is one of the extension modules listed in the [Open Ocean](https://github.com/ellmos-ai/open-ocean) module map. Its FritzBox code was extracted from the smart-home handler of [BACH](https://github.com/ellmos-ai/bach). Module metadata and `network-observer` / `router-operator` roles are in `ellmos-module.v2.json`.
+`ellmos-homecontrol` is one of the extension modules listed in the [Open Ocean](https://github.com/open201miles/201miles-adaptive-installer) module map. Its FritzBox code was extracted from the smart-home handler of [BACH](https://github.com/ellmos-ai/bach). Module metadata and `network-observer` / `router-operator` roles are in `ellmos-module.v2.json`.
 
 ## License
 
