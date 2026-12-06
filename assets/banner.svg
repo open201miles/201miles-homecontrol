@@ -57,7 +57,7 @@
 
   <!-- Left Domain Graphic Motif (x=40..310, y=30..270) -->
   
-    <!-- Ellmos Homecontrol: Smart-Home Bus Mesh & Safety Confirmation Gate -->
+    <!-- 201miles-homecontrol: Smart-Home Bus Mesh & Safety Confirmation Gate -->
     <g transform="translate(45, 35)">
       <!-- Smart-Home Wireframe Outline -->
       <g transform="translate(45, 35)">
@@ -104,12 +104,12 @@
   <g transform="translate(360, 0)">
     <!-- Top Category Badge -->
     <g transform="translate(0, 48)">
-      <rect width="272.8" height="24" rx="5" fill="#38bdf8" fill-opacity="0.14" stroke="#38bdf8" stroke-width="1"/>
-      <text x="12" y="16" class="font-mono" font-size="10.5" font-weight="700" letter-spacing="1.2" fill="#38bdf8">ELLMOS-AI // IOT // DEVICE CONTROL</text>
+      <rect width="258.4" height="24" rx="5" fill="#38bdf8" fill-opacity="0.14" stroke="#38bdf8" stroke-width="1"/>
+      <text x="12" y="16" class="font-mono" font-size="10.5" font-weight="700" letter-spacing="1.2" fill="#38bdf8">MILE201 // IOT // DEVICE CONTROL</text>
     </g>
 
     <!-- Repository Title -->
-    <text x="0" y="122" class="font-sans" font-size="44" font-weight="800" letter-spacing="-1" fill="url(#title-grad)">ellmos-homecontrol</text>
+    <text x="0" y="122" class="font-sans" font-size="44" font-weight="800" letter-spacing="-1" fill="url(#title-grad)">201miles-homecontrol</text>
 
     <!-- English Subtitle / Tagline -->
     <text x="0" y="158" class="font-sans" font-size="17" font-weight="500" fill="#94a3b8">Smart-Home &amp; Appliance Hub with High-Load Safety Gates</text>
