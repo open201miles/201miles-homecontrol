@@ -27,10 +27,11 @@ Inakzeptables Verhalten umfasst:
 
 ### Meldung und Durchsetzung
 
-Wenn Sie problematisches Verhalten beobachten, melden Sie es bitte über die im
-Repository vorgesehenen GitHub-Kanäle oder nehmen Sie direkt über GitHub Kontakt
-mit den Maintainern auf. Sensible Meldungen sollen nicht in öffentlichen Issues
-gepostet werden.
+Wenn Sie problematisches Verhalten beobachten, eröffnen Sie bitte eine
+[detailfreie Kontaktanfrage](https://github.com/open201miles/201miles-homecontrol/issues/new?title=Conduct%20contact%20request), die nur die
+Worte "Conduct contact request" enthält. Ein Maintainer vereinbart dann einen
+privaten Kanal. Es gibt kein überwachtes Postfach. Details zum Vorfall gehören
+nicht in öffentliche Issues.
 
 ---
 
@@ -60,9 +61,11 @@ Unacceptable behavior includes:
 
 ### Reporting and Enforcement
 
-If you observe abusive behavior, please use the GitHub contact channels
-provided by the repository or contact the maintainers directly through GitHub.
-Sensitive reports should not be posted in public issues.
+If you observe abusive behavior, please open a
+[detail-free contact request](https://github.com/open201miles/201miles-homecontrol/issues/new?title=Conduct%20contact%20request) that contains only the
+words "Conduct contact request". A maintainer will then arrange a private
+channel. There is no monitored mailbox. Details of an incident do not belong in
+public issues.
 
 ---
 

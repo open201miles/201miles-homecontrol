@@ -30,8 +30,8 @@ def test_pyproject_pep621_and_pep639_metadata():
     assert ellmos_homecontrol.__version__ == project["version"]
     assert project["requires-python"] == ">=3.10"
     assert project["license"] == "MIT"
-    assert "LICENSE" in project["license-files"]
-    assert "CONTRIBUTING.md" in project["license-files"]
+    assert project["license-files"] == ["LICENSE"]
+    assert any(req.startswith("tomli") and "python_version < '3.11'" in req for req in project["optional-dependencies"]["dev"])
     assert project["dependencies"] == []
 
     classifiers = project["classifiers"]
@@ -119,8 +119,11 @@ def test_gitignore_excludes_locks_caches_and_conflicts():
         "LOCK.txt",
         "LOCK.*.txt",
         "LOCK-CACHE*.md",
-        "*-WORKSTATION-LG*",
-        "*-ASUS-GEI*",
+        "*-conflict-*",
+        "*.sync-conflict-*",
+        "*.conflict",
+        "*-CONFLIT-*",
+        "*.sync-temp-*",
         "*MARKETING-LOG.txt",
         ".env",
         "*.db",
@@ -158,7 +161,8 @@ def test_security_and_changelog_content():
     security = (REPO_ROOT / "SECURITY.md").read_text(encoding="utf-8")
     assert "Private Vulnerability Reporting" in security
     assert "Advisories" in security
-    assert "lukas@geiger.sh" not in security
+    assert not re.search(r"[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.[A-Za-z]{2,}", security), "SECURITY.md must not list e-mail addresses"
+    assert "issues/new?title=Security%20contact%20request" in security
 
     changelog = (REPO_ROOT / "CHANGELOG.md").read_text(encoding="utf-8")
     assert "## [Unreleased]" in changelog

@@ -16,6 +16,7 @@ Das Format basiert auf [Keep a Changelog](https://keepachangelog.com/de/1.1.0/).
 - `.gitignore` gegen Multi-Agent-Locks, Cloud-Sync-Konfliktkopien, lokale Caches und `.pytest_temp/` gehärtet.
 - Redundanten lokalen `import re` in `FritzBoxAdapter.xml_value` entfernt.
 - `README.md` und `README_de.md` auf aktuellen Testpfad (`tests/`), `dev`-Abhängigkeiten und Community-Dokumente abgestimmt.
+- Review-Nacharbeit (#5, 2026-12-14): `.gitignore` und `tests/test_metadata.py` nennen keine konkreten Rechnernamen mehr, nur generische Sync-Konfliktmuster; `label-sync.yml` checkt das Repository mit `contents: read` und `persist-credentials: false` aus, bevor `EndBug/label-sync` die lokale `labels.yml` liest; der Sicherheitstest prüft per Muster, dass `SECURITY.md` keine E-Mail-Adresse nennt; `license-files` nur noch `LICENSE`; `tomli` für Python 3.10 in `dev`; Projekt-URLs und Keywords auf open201miles/mile201. Da Private Vulnerability Reporting nicht aktiviert ist, nennen `SECURITY.md` und `CODE_OF_CONDUCT.md` eine detailfreie Kontaktanfrage als Weg (kein überwachtes Postfach); Reaktionszeiten sind Best-Effort-Ziele.
 
 ## [0.1.0] - 2026-11-06
 

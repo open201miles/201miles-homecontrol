@@ -17,7 +17,7 @@ Wenn Sie eine Sicherheitslücke finden, melden Sie diese bitte verantwortungsvol
    Öffnen Sie im Repository `Security` → `Advisories` → `New` und reichen Sie die Meldung privat ein.
 3. Geben Sie Beschreibung, Reproduktionsschritte, betroffene Komponenten und potenzielle Auswirkungen an.
 
-Falls Private Vulnerability Reporting im Repository nicht verfügbar sein sollte, kontaktieren Sie die Maintainer direkt über GitHub, ohne Details öffentlich zu posten.
+Private Vulnerability Reporting ist für dieses Repository derzeit nicht aktiviert. Zeigt `Advisories` → `New` kein Meldeformular, eröffnen Sie eine [detailfreie Kontaktanfrage](https://github.com/open201miles/201miles-homecontrol/issues/new?title=Security%20contact%20request), die nur die Worte „Security contact request“ enthält, ohne Schwachstellendetails, Logs, Pfade oder Daten. Ein Maintainer vereinbart dann einen vertraulichen Kanal. Ein überwachtes Sicherheitspostfach gibt es nicht.
 
 ### Geltungsbereich
 
@@ -27,7 +27,7 @@ Falls Private Vulnerability Reporting im Repository nicht verfügbar sein sollte
 
 ### Reaktionszeit
 
-Wir bestätigen Meldungen in der Regel innerhalb von **48 Stunden**, bewerten den Schweregrad innerhalb von **5 Tagen** und koordinieren Behebungen zeitnah vor einer öffentlichen Bekanntgabe.
+Als Best-Effort-Ziel, ohne vertragliche Zusage, bestätigen wir Meldungen in der Regel innerhalb von **48 Stunden**, bewerten den Schweregrad innerhalb von **5 Tagen** und koordinieren Behebungen zeitnah vor einer öffentlichen Bekanntgabe.
 
 ---
 
@@ -48,7 +48,7 @@ If you discover a security vulnerability, please report it responsibly:
    Open `Security` → `Advisories` → `New` in the repository and submit the report privately.
 3. Include a description, reproduction steps, affected components, and potential impact.
 
-If private vulnerability reporting is not enabled on the repository, contact the maintainers directly via GitHub without disclosing details publicly.
+Private vulnerability reporting is currently not enabled for this repository. If `Advisories` → `New` shows no reporting form, open a [detail-free security contact request](https://github.com/open201miles/201miles-homecontrol/issues/new?title=Security%20contact%20request) that contains only the words "Security contact request" - no vulnerability details, logs, paths or data. A maintainer will then arrange a private channel. There is no monitored security mailbox.
 
 ### Scope
 
@@ -58,4 +58,4 @@ If private vulnerability reporting is not enabled on the repository, contact the
 
 ### Response Time
 
-We aim to acknowledge reports within **48 hours**, triage severity within **5 days**, and coordinate fixes before public disclosure.
+As a best-effort target, not a contractual guarantee, we aim to acknowledge reports within **48 hours**, triage severity within **5 days**, and coordinate fixes before public disclosure.

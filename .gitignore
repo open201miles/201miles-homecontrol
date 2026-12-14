@@ -28,9 +28,6 @@ LOCK.*.txt
 LOCK-CACHE*.md
 LOCK.permissions.json
 *.lock
-*-WORKSTATION-LG*
-*-ASUS-GEI*
-*-IDEAPAD-GEI*
 *-conflict-*
 *.sync-conflict-*
 *.conflict
