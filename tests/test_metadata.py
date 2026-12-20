@@ -205,3 +205,52 @@ def test_cli_subcommands_smoke(capsys):
     assert main(["scene", "evening_calm"]) == 0
     scene_res = json.loads(capsys.readouterr().out)
     assert scene_res["scene_id"] == "evening_calm"
+
+
+def test_p022_agent_docs_and_manifest_inclusion():
+    """Verify Policy P-022 files exist, reference canonical repo, and are packaged via MANIFEST.in."""
+    manifest_text = (REPO_ROOT / "MANIFEST.in").read_text(encoding="utf-8")
+    for rel in ("llms.txt", "llm.txt", "SKILL.md"):
+        doc = REPO_ROOT / rel
+        assert doc.is_file(), f"Missing Policy P-022 file: {rel}"
+        text = doc.read_text(encoding="utf-8")
+        assert "https://github.com/open201miles/201miles-homecontrol" in text
+        assert "2026-12-20" in text
+        assert f"include {rel}" in manifest_text
+
+
+def test_discoverability_svg_and_bilingual_diagrams():
+    """Verify architecture SVG is valid XML without external refs and both READMEs contain diagrams & badges."""
+    import xml.etree.ElementTree as ET
+
+    svg_path = REPO_ROOT / "assets" / "architecture-overview.svg"
+    assert svg_path.is_file()
+    svg_text = svg_path.read_text(encoding="utf-8")
+    ET.fromstring(svg_text)
+    assert "http://127.0.0.1" not in svg_text
+    assert "192.168." not in svg_text
+    assert "xlink:href=\"http" not in svg_text
+
+    for doc_name in ("README.md", "README_de.md"):
+        text = (REPO_ROOT / doc_name).read_text(encoding="utf-8")
+        assert "assets/architecture-overview.svg" in text
+        assert "```mermaid" in text
+        assert "flowchart TD" in text
+        assert "sequenceDiagram" in text
+        assert "open201miles/201miles-homecontrol" in text
+        assert "Idee & Abnahme: Geiger" in text
+        assert "192.168." not in text
+
+
+def test_readme_badge_count_and_no_version_drift():
+    """Verify README test count badge matches current pytest suite and version stays frozen at 0.1.0."""
+    test_count = sum(
+        1
+        for py in (REPO_ROOT / "tests").glob("test_*.py")
+        for line in py.read_text(encoding="utf-8").splitlines()
+        if line.startswith("def test_")
+    )
+    for doc_name in ("README.md", "README_de.md"):
+        text = (REPO_ROOT / doc_name).read_text(encoding="utf-8")
+        assert f"pytest-{test_count}%20passed" in text, f"{doc_name} badge out of sync with {test_count} tests"
+        assert "v0.1.0" in text

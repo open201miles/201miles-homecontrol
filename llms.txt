@@ -1,0 +1,60 @@
+# ellmos-homecontrol (`open201miles/201miles-homecontrol`)
+
+> Local-first, zero-dependency Python hub for smart-home device control, household appliance safety gating, and vendor-neutral router management (AVM FritzBox TR-064 with mandatory `GetInfo` readback, Huawei HiLink read-only status, and generic gateway fallback).
+
+- Last-checked: 2026-12-20
+- Canonical repository: https://github.com/open201miles/201miles-homecontrol
+- Legacy redirect alias: https://github.com/ellmos-ai/ellmos-homecontrol
+- Package / CLI name: `ellmos-homecontrol` (Python import: `ellmos_homecontrol`)
+- Version: `0.1.0` (early alpha; runtime dependencies: none; Python `>=3.10`)
+- License: MIT
+- Module manifest: `ellmos-module.v2.json` (`network-observer` Tier 1, `router-operator` Tier 2/3)
+- Documentation: [README.md](README.md) (EN), [README_de.md](README_de.md) (DE), [SKILL.md](SKILL.md), [llm.txt](llm.txt)
+
+## Quick Install & Verification
+
+```bash
+git clone https://github.com/open201miles/201miles-homecontrol.git
+cd 201miles-homecontrol
+python -m pip install -e ".[dev]"
+python -m ruff check src tests
+python -m pytest -ra -v
+ellmos-homecontrol list --adapter fritzbox
+ellmos-homecontrol energy
+```
+
+Expected baseline: `23 passed`, exit code `0`, JSON stdout.
+
+## Public API & CLI Surface
+
+### Smart-Home Registry (`HomeControlHub`)
+- `hc_list_devices(adapter=None)` / `ellmos-homecontrol list [--adapter fritzbox|homeassistant|matter|mqtt_shelly]`
+- `hc_get_state(device_id)` / `ellmos-homecontrol get <device_id>`
+- `hc_set_state(device_id, target_state, confirmed=False)` / `ellmos-homecontrol set <device_id> '<json>' [--confirm]`
+- `hc_scene_activate(scene_id)` / `ellmos-homecontrol scene focus_work|evening_calm`
+- `hc_energy_status()` / `ellmos-homecontrol energy` (`schema: ellmos.homecontrol.energy.v1`)
+
+Built-in sample registry is in-memory and always sets `"demo": true`; custom `HomeDevice` lists set `"demo": false`.
+
+### Vendor-Neutral Router Control (`RouterAdapter` & `discover_router`)
+- `hc_router_discover(gateway_ip="192.0.2.1")` / `ellmos-homecontrol router-discover --gateway 192.0.2.1`
+- `hc_router_status(gateway_ip="192.0.2.1")` / `ellmos-homecontrol router-status --gateway 192.0.2.1`
+- `hc_router_hosts(gateway_ip="192.0.2.1")` / `ellmos-homecontrol router-hosts --gateway 192.0.2.1`
+- `hc_router_wifi_status(gateway_ip="192.0.2.1")` (Python API)
+- `hc_router_set_guest_wifi(enabled, confirmed=False, evidence_quote=None, gateway_ip="192.0.2.1")` / `ellmos-homecontrol router-set-guest-wifi on|off --gateway 192.0.2.1 [--confirm] [--evidence-quote "..."]`
+- `hc_router_set_wifi(enabled, service_index=1, confirmed=False, hard_gate_ack=False, evidence_quote=None, gateway_ip="192.0.2.1")` / `ellmos-homecontrol router-set-wifi on|off --service-index 1|2 --gateway 192.0.2.1 [--confirm] [--hard-gate-ack] [--evidence-quote "..."]`
+
+CLI mutation exit code is `0` only when `verified == true`, otherwise `1`.
+
+## Adapter Maturity & Boundaries
+
+- **Real local handlers:** `FritzBoxRouterAdapter` (TR-064 SOAP, HTTP Digest auth, XML-escaping, post-switch `GetInfo` readback), `FritzBoxAdapter` (TR-064 SOAP helper), `HuaweiHiLinkRouterAdapter` (read-only `/api/device/basic_information`, `/api/monitoring/status`), `GenericGatewayAdapter` (TCP `:80`/`:443` probe fallback).
+- **Config-only stubs (not live device drivers):** `HomeAssistantAdapter`, `MatterBridgeAdapter`, `MqttShellyAdapter`.
+- **Unsupported by design:** `router.set_dhcp_reservation` raises `UnsupportedCapabilityError` on all adapters (FritzOS requires Web-LUA SID session). HiLink write actions are disabled in MVP.
+
+## Security & Credential Rules
+
+- Credential lookup order: 1. OS `keyring` (service `ellmos-homecontrol`, key `router.<adapter>.<router_id>`) -> 2. `ELLMOS_HOMECONTROL_CREDENTIALS_DIR` (`router-<adapter>/<router_id>.json`, `credentials.json`, `<router_id>.txt`, `credentials.txt`) -> 3. `none`.
+- Error messages pass through `redact_secrets()` to mask passwords, `Authorization`, `__RequestVerificationToken`, `Cookie`, `SesInfo`, and `TokInfo`.
+- Safety gates: `smarthome_permission=False` -> `PermissionError`; high-load (`>2000 W`, non-plug), safety-critical kinds (`oven`, `stove`, `lock`, `garage_door`, `heater_high_load`), or `requires_confirmation=True` -> `HighLoadConfirmationRequiredError`; router Tier-2 write without `confirmed=True` or `evidence_quote` -> `RouterAuthorityGateError(tier=2)`; disabling main Wi-Fi (Tier 3) without both `confirmed=True` and `hard_gate_ack=True` -> `RouterAuthorityGateError(tier=3)`.
+- Use RFC 5737 test IP `192.0.2.1` in examples and tests; never commit real LAN credentials or private IPs.

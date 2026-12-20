@@ -6,6 +6,9 @@ Das Format basiert auf [Keep a Changelog](https://keepachangelog.com/de/1.1.0/).
 ## [Unreleased]
 
 ### Hinzugefügt / Added
+- Discoverability- & Design-Ausbau (Pfad B, 2026-12-20, ohne Versionsbump): Vektorgrafik `assets/architecture-overview.svg` (unter Erhalt von `assets/banner.svg`/`.png`), zweisprachige Mermaid-Diagramme (`flowchart TD` für `discover_router()` und `sequenceDiagram` für `GetInfo`-Readback), vollständige Referenztabellen (Adapter-Reifegrad, `CapabilityDescriptor`-Matrix, CLI-/API-Mapping, Zugangsdaten-Reihenfolge, Sicherheits-Gates/Exceptions), Shields.io-Badges, 10 geprüfte `open201miles`-/`open-bricks`-Querverweise sowie KI-Herkunftshinweis in `README.md` und `README_de.md`.
+- Maschinenlesbare Agenten-Dateien nach Policy P-022: `llms.txt`, `llm.txt` und `SKILL.md` (in `MANIFEST.in` aufgenommen).
+- Vertragstests in `tests/test_metadata.py` für P-022-Dateien, `assets/architecture-overview.svg`, Mermaid-Diagramme, Badges und RFC-5737-Hygiene in Dokumentation und Visuals.
 - GitHub Actions CI-Matrix (`.github/workflows/ci.yml`) für `ubuntu-latest`, `windows-latest` und `macos-latest` über Python 3.10–3.13 inkl. `pip check`, `compileall`, `ruff` und `pytest`.
 - Dependabot-Konfiguration (`.github/dependabot.yml`), Standard-Labels (`.github/labels.yml`), PR-Workflows (`auto-assign.yml`, `label-sync.yml`, `stale.yml`) und zweisprachige Issue-Templates (`.github/ISSUE_TEMPLATE/`).
 - Community- und Sicherheitsdokumentation (`CHANGELOG.md`, `CONTRIBUTING.md`, `SECURITY.md`, `CODE_OF_CONDUCT.md`), `MANIFEST.in` und PEP-561-Marker (`src/ellmos_homecontrol/py.typed`).

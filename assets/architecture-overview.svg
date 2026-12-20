@@ -1,0 +1,139 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1040 540" width="1040" height="540" role="img" aria-labelledby="title desc">
+  <title id="title">201miles-homecontrol Architecture Overview</title>
+  <desc id="desc">Layered control architecture showing CLI, Python API, and AI agents passing through permission, high-load confirmation, and Tier 1-3 router authority gates into Smart-Home and vendor-neutral RouterAdapter handlers with mandatory GetInfo readback.</desc>
+  <defs>
+    <style>
+      .sans { font-family: 'Segoe UI', -apple-system, BlinkMacSystemFont, Roboto, sans-serif; }
+      .mono { font-family: 'Cascadia Code', Consolas, Monaco, monospace; }
+    </style>
+    <linearGradient id="bg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#0b1120"/>
+      <stop offset="100%" stop-color="#0f172a"/>
+    </linearGradient>
+    <linearGradient id="hubGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#0c4a6e"/>
+      <stop offset="100%" stop-color="#1e3a5f"/>
+    </linearGradient>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#38bdf8"/>
+    </marker>
+    <marker id="arrowAmber" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#f59e0b"/>
+    </marker>
+    <marker id="arrowEmerald" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#34d399"/>
+    </marker>
+  </defs>
+
+  <rect width="1040" height="540" rx="14" fill="url(#bg)"/>
+  <g opacity="0.06" stroke="#94a3b8" stroke-width="1">
+    <path d="M0 60 H1040 M0 120 H1040 M0 180 H1040 M0 240 H1040 M0 300 H1040 M0 360 H1040 M0 420 H1040 M0 480 H1040"/>
+    <path d="M80 0 V540 M160 0 V540 M240 0 V540 M320 0 V540 M400 0 V540 M480 0 V540 M560 0 V540 M640 0 V540 M720 0 V540 M800 0 V540 M880 0 V540 M960 0 V540"/>
+  </g>
+
+  <!-- Title Bar -->
+  <text x="40" y="42" class="sans" font-size="20" font-weight="700" fill="#f8fafc">Architecture &amp; Safety Gate Flow</text>
+  <text x="40" y="62" class="mono" font-size="12" fill="#94a3b8">open201miles/201miles-homecontrol  |  zero runtime deps  |  local-first  |  RFC 5737 demo gateway: 192.0.2.1</text>
+
+  <!-- Layer 1: Callers -->
+  <g transform="translate(40, 88)">
+    <rect width="290" height="58" rx="8" fill="#1e293b" stroke="#38bdf8" stroke-width="1.4"/>
+    <text x="16" y="25" class="sans" font-size="13" font-weight="700" fill="#e0f2fe">CLI</text>
+    <text x="16" y="44" class="mono" font-size="11" fill="#94a3b8">ellmos-homecontrol &lt;subcommand&gt;</text>
+  </g>
+  <g transform="translate(375, 88)">
+    <rect width="290" height="58" rx="8" fill="#1e293b" stroke="#38bdf8" stroke-width="1.4"/>
+    <text x="16" y="25" class="sans" font-size="13" font-weight="700" fill="#e0f2fe">Python API</text>
+    <text x="16" y="44" class="mono" font-size="11" fill="#94a3b8">HomeControlHub / discover_router()</text>
+  </g>
+  <g transform="translate(710, 88)">
+    <rect width="290" height="58" rx="8" fill="#1e293b" stroke="#a78bfa" stroke-width="1.4"/>
+    <text x="16" y="25" class="sans" font-size="13" font-weight="700" fill="#ede9fe">AI Agents &amp; Orchestrators</text>
+    <text x="16" y="44" class="mono" font-size="11" fill="#c4b5fd">hc_* tools | llms.txt | SKILL.md</text>
+  </g>
+
+  <!-- Arrows Layer 1 -> Layer 2 -->
+  <path d="M185 146 V178" stroke="#38bdf8" stroke-width="1.8" marker-end="url(#arrow)"/>
+  <path d="M520 146 V178" stroke="#38bdf8" stroke-width="1.8" marker-end="url(#arrow)"/>
+  <path d="M855 146 V178" stroke="#38bdf8" stroke-width="1.8" marker-end="url(#arrow)"/>
+
+  <!-- Layer 2: HomeControlHub & Gates -->
+  <g transform="translate(40, 182)">
+    <rect width="960" height="106" rx="10" fill="url(#hubGrad)" stroke="#38bdf8" stroke-width="1.8"/>
+    <text x="20" y="28" class="sans" font-size="15" font-weight="700" fill="#ffffff">HomeControlHub — Fail-Closed Safety &amp; Authority Gates</text>
+
+    <!-- Gate 1 -->
+    <rect x="20" y="42" width="215" height="50" rx="6" fill="#0f172a" stroke="#38bdf8" stroke-width="1.2"/>
+    <text x="32" y="63" class="sans" font-size="12" font-weight="700" fill="#7dd3fc">1. Permission Gate</text>
+    <text x="32" y="80" class="mono" font-size="10.5" fill="#cbd5e1">smarthome_permission=False</text>
+
+    <!-- Gate 2 -->
+    <rect x="255" y="42" width="225" height="50" rx="6" fill="#0f172a" stroke="#f59e0b" stroke-width="1.2"/>
+    <text x="267" y="63" class="sans" font-size="12" font-weight="700" fill="#fcd34d">2. High-Load Gate (&gt;2000 W)</text>
+    <text x="267" y="80" class="mono" font-size="10.5" fill="#cbd5e1">oven, lock, stove, confirmed=True</text>
+
+    <!-- Gate 3 -->
+    <rect x="500" y="42" width="215" height="50" rx="6" fill="#0f172a" stroke="#34d399" stroke-width="1.2"/>
+    <text x="512" y="63" class="sans" font-size="12" font-weight="700" fill="#6ee7b7">3. Tier 1 / Tier 2 Router</text>
+    <text x="512" y="80" class="mono" font-size="10.5" fill="#cbd5e1">observer | confirmed / quote</text>
+
+    <!-- Gate 4 -->
+    <rect x="735" y="42" width="205" height="50" rx="6" fill="#0f172a" stroke="#f87171" stroke-width="1.2"/>
+    <text x="747" y="63" class="sans" font-size="12" font-weight="700" fill="#fca5a5">4. Tier 3 Hard Gate</text>
+    <text x="747" y="80" class="mono" font-size="10.5" fill="#cbd5e1">confirmed &amp; hard_gate_ack</text>
+  </g>
+
+  <!-- Arrows Layer 2 -> Layer 3 -->
+  <path d="M250 288 V324" stroke="#f59e0b" stroke-width="1.8" marker-end="url(#arrowAmber)"/>
+  <path d="M680 288 V324" stroke="#34d399" stroke-width="1.8" marker-end="url(#arrowEmerald)"/>
+
+  <!-- Layer 3 Left: Smart-Home Registry & Adapters -->
+  <g transform="translate(40, 328)">
+    <rect width="400" height="148" rx="10" fill="#131c31" stroke="#475569" stroke-width="1.4"/>
+    <text x="18" y="26" class="sans" font-size="13.5" font-weight="700" fill="#fde68a">Smart-Home Registry (in-memory, demo: true)</text>
+
+    <rect x="18" y="40" width="174" height="42" rx="6" fill="#1e293b" stroke="#34d399" stroke-width="1"/>
+    <text x="28" y="59" class="mono" font-size="11" font-weight="700" fill="#6ee7b7">FritzBoxAdapter</text>
+    <text x="28" y="74" class="sans" font-size="10" fill="#94a3b8">TR-064 SOAP + XML escape</text>
+
+    <rect x="208" y="40" width="174" height="42" rx="6" fill="#1e293b" stroke="#64748b" stroke-width="1"/>
+    <text x="218" y="59" class="mono" font-size="11" fill="#e2e8f0">HomeAssistantAdapter</text>
+    <text x="218" y="74" class="sans" font-size="10" fill="#94a3b8">Config stub (:8123)</text>
+
+    <rect x="18" y="92" width="174" height="42" rx="6" fill="#1e293b" stroke="#64748b" stroke-width="1"/>
+    <text x="28" y="111" class="mono" font-size="11" fill="#e2e8f0">MatterBridgeAdapter</text>
+    <text x="28" y="126" class="sans" font-size="10" fill="#94a3b8">Config stub (fabric)</text>
+
+    <rect x="208" y="92" width="174" height="42" rx="6" fill="#1e293b" stroke="#64748b" stroke-width="1"/>
+    <text x="218" y="111" class="mono" font-size="11" fill="#e2e8f0">MqttShellyAdapter</text>
+    <text x="218" y="126" class="sans" font-size="10" fill="#94a3b8">Config stub (:1883)</text>
+  </g>
+
+  <!-- Layer 3 Right: Vendor-Neutral RouterAdapter -->
+  <g transform="translate(465, 328)">
+    <rect width="535" height="148" rx="10" fill="#131c31" stroke="#34d399" stroke-width="1.4"/>
+    <text x="18" y="26" class="sans" font-size="13.5" font-weight="700" fill="#6ee7b7">Vendor-Neutral RouterAdapter &amp; discover_router()</text>
+
+    <rect x="18" y="40" width="160" height="62" rx="6" fill="#1e293b" stroke="#34d399" stroke-width="1.2"/>
+    <text x="28" y="59" class="mono" font-size="11" font-weight="700" fill="#6ee7b7">FritzBoxRouter</text>
+    <text x="28" y="75" class="sans" font-size="10" fill="#cbd5e1">TCP :49000 TR-064</text>
+    <text x="28" y="90" class="sans" font-size="10" fill="#94a3b8">Digest + GetInfo readback</text>
+
+    <rect x="188" y="40" width="160" height="62" rx="6" fill="#1e293b" stroke="#38bdf8" stroke-width="1.2"/>
+    <text x="198" y="59" class="mono" font-size="11" font-weight="700" fill="#7dd3fc">HuaweiHiLink</text>
+    <text x="198" y="75" class="sans" font-size="10" fill="#cbd5e1">HTTP XML API</text>
+    <text x="198" y="90" class="sans" font-size="10" fill="#94a3b8">Read-only status / WAN</text>
+
+    <rect x="358" y="40" width="160" height="62" rx="6" fill="#1e293b" stroke="#64748b" stroke-width="1.2"/>
+    <text x="368" y="59" class="mono" font-size="11" font-weight="700" fill="#e2e8f0">GenericGateway</text>
+    <text x="368" y="75" class="sans" font-size="10" fill="#cbd5e1">TCP :80 / :443 probe</text>
+    <text x="368" y="90" class="sans" font-size="10" fill="#94a3b8">Rejects writes explicitly</text>
+
+    <rect x="18" y="110" width="500" height="26" rx="5" fill="#0f172a" stroke="#334155" stroke-width="1"/>
+    <text x="30" y="127" class="mono" font-size="10.2" fill="#94a3b8">Credentials: OS keyring -&gt; ELLMOS_HOMECONTROL_CREDENTIALS_DIR -&gt; none  |  redact_secrets()</text>
+  </g>
+
+  <!-- Footer -->
+  <text x="40" y="508" class="sans" font-size="11" fill="#64748b">Errors: PermissionError  |  HighLoadConfirmationRequiredError  |  RouterAuthorityGateError  |  RouterReadbackVerificationError  |  UnsupportedCapabilityError</text>
+  <text x="40" y="526" class="sans" font-size="10.5" fill="#475569">Idee &amp; Abnahme: Geiger · Grafik: KI-unterstützt (SVG, no external refs)</text>
+</svg>

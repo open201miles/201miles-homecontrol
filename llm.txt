@@ -1,0 +1,5 @@
+ellmos-homecontrol (https://github.com/open201miles/201miles-homecontrol) — v0.1.0, MIT, Python >=3.10, zero runtime dependencies.
+Local-first smart-home, high-load appliance, and vendor-neutral router control hub (FritzBox TR-064 with mandatory GetInfo readback, Huawei HiLink read-only status, GenericGateway fallback).
+HomeAssistantAdapter, MatterBridgeAdapter, and MqttShellyAdapter are config stubs; default HomeControlHub registry is in-memory and marks outputs "demo": true.
+See llms.txt for full API/CLI contract, SKILL.md for agent operating rules, README.md (EN) and README_de.md (DE) for human documentation.
+Last-checked: 2026-12-20
