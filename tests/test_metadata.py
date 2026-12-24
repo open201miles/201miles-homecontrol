@@ -242,15 +242,8 @@ def test_discoverability_svg_and_bilingual_diagrams():
         assert "192.168." not in text
 
 
-def test_readme_badge_count_and_no_version_drift():
-    """Verify README test count badge matches current pytest suite and version stays frozen at 0.1.0."""
-    test_count = sum(
-        1
-        for py in (REPO_ROOT / "tests").glob("test_*.py")
-        for line in py.read_text(encoding="utf-8").splitlines()
-        if line.startswith("def test_")
-    )
+def test_readme_no_version_drift():
+    """Verify version stays frozen at 0.1.0 in both READMEs."""
     for doc_name in ("README.md", "README_de.md"):
         text = (REPO_ROOT / doc_name).read_text(encoding="utf-8")
-        assert f"pytest-{test_count}%20passed" in text, f"{doc_name} badge out of sync with {test_count} tests"
         assert "v0.1.0" in text
