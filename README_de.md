@@ -8,13 +8,11 @@
 
 [![CI](https://github.com/open201miles/201miles-homecontrol/actions/workflows/ci.yml/badge.svg)](https://github.com/open201miles/201miles-homecontrol/actions/workflows/ci.yml)
 ![Python 3.10–3.13](https://img.shields.io/badge/python-3.10%20%7C%203.11%20%7C%203.12%20%7C%203.13-3776ab)
-![Tests 26 passed](https://img.shields.io/badge/pytest-26%20passed-2ea44f)
 ![Zero Dependencies](https://img.shields.io/badge/runtime%20deps-0%20(stdlib)-0ea5e9)
 ![Typing py.typed](https://img.shields.io/badge/typing-py.typed-3178c6)
 [![License: MIT](https://img.shields.io/badge/license-MIT-yellow.svg)](LICENSE)
 ![Ecosystem open201miles](https://img.shields.io/badge/ecosystem-open201miles-0284c7)
 [![LLM-Ready](https://img.shields.io/badge/LLM--ready-llms.txt%20%7C%20SKILL.md-6d28d9)](llms.txt)
-![Geprüft 2026-12-20](https://img.shields.io/badge/gepr%C3%BCft-2026--12--20-16a34a)
 
 Lokale, abhängigkeitsfreie Python-Steuerzentrale für Smart Home, Haushaltsgeräte-Sicherheitsprüfung und herstellerneutrale Router-Verwaltung im [open201miles](https://github.com/open201miles)-Ökosystem (`mile201`). Sie verbindet eine explizite Geräteregistry mit einer herstellerneutralen `RouterAdapter`-Schicht (`FritzBoxRouterAdapter`, `HuaweiHiLinkRouterAdapter`, `GenericGatewayAdapter`), einer werkzeugförmigen Hub-API (`hc_*`) sowie fail-closed Autoritäts- und Bestätigungs-Gates (Tier 1–3).
 
